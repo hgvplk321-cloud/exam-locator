@@ -1449,12 +1449,7 @@
       document.getElementById('tabSchedule').classList.toggle('active', STATE.mode === 'schedule');
       document.getElementById('submitBtn').textContent = STATE.mode === 'now' ? 'عرض اللجنة الآن' : 'عرض الجدول الكامل';
 
-      try {
-        const url = new URL(window.location.href);
-        url.searchParams.set('mode', STATE.mode);
-        if (STATE.currentId) url.searchParams.set('id', STATE.currentId);
-        window.history.replaceState({}, '', url.toString());
-      } catch (_) {}
+
 
       if (STATE.currentId) {
         lookupAndRender(STATE.currentId);
