@@ -329,6 +329,152 @@
     }
 
 
+
+
+    .notice-modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 28, 26, 0.78);
+      backdrop-filter: blur(3px);
+      z-index: 10000;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .notice-modal-overlay.open { display: flex; }
+    .notice-modal-box {
+      background: #ffffff;
+      border-radius: 18px;
+      border-top: 6px solid var(--accent);
+      max-width: 440px;
+      width: 100%;
+      padding: 22px 20px 18px;
+      text-align: center;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.35);
+      animation: popIn 0.2s ease-out;
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.94); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .notice-modal-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: #fffbeb;
+      border: 2px solid #e7c976;
+      color: #b45309;
+      font-size: 1.7rem;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+    .notice-modal-box h3 {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+    }
+    .notice-modal-box p {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #2e3d3f;
+      line-height: 1.65;
+      background: #fffbeb;
+      border: 1px solid #f0d78c;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+    .notice-modal-btn {
+      width: 100%;
+      height: 48px;
+      border: none;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #fff;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .notice-modal-btn:hover { background: var(--primary-dark); }
+
+    .update-notice {
+      background: #fffbeb;
+      border: 1.5px solid #e7c976;
+      border-right: 5px solid var(--accent);
+      color: #5c4308;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.86rem;
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+    .update-notice strong { color: #3f2d04; }
+    .loading-box {
+      margin-top: 12px;
+      background: var(--primary-soft);
+      border: 1px solid #bedbd6;
+      color: var(--primary-dark);
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-align: center;
+    }
+    .ticket-card.is-denied { border-color: var(--danger); }
+    .ticket-card.is-denied .ticket-top { background: var(--danger); }
+    .denied-main {
+      padding: 20px 16px;
+      text-align: center;
+      background: var(--danger-soft);
+      border-bottom: 1px dashed #f5c2c0;
+    }
+    .denied-badge {
+      display: inline-block;
+      background: var(--danger);
+      color: #fff;
+      padding: 5px 16px;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .denied-sub {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #7a271a;
+    }
+    .sched-card.is-denied {
+      border-color: #f5c2c0;
+      background: #fff8f8;
+    }
+    .sched-card.is-denied .sched-badge-col {
+      background: var(--danger-soft);
+      border-color: #f5c2c0;
+    }
+    .sched-card.is-denied .sched-room {
+      color: var(--danger);
+      font-size: 0.86rem;
+    }
+    .sched-card.is-denied .sched-seat {
+      color: #7a271a;
+      font-size: 0.75rem;
+    }
+    .sched-card.is-unassigned .sched-badge-col {
+      background: var(--accent-soft);
+      border-color: #e7c976;
+    }
+    .sched-card.is-unassigned .sched-room {
+      color: #6b4f0b;
+      font-size: 0.86rem;
+    }
+    .tag-denied { background: var(--danger); color: #fff; }
+
     .error-box {
       margin-top: 12px;
       background: var(--danger-soft);
@@ -670,7 +816,7 @@
 
     @media print {
       body { background: #fff !important; padding: 0 !important; color: #000 !important; }
-      .hero, .tabs, .search-form, .actions-row, .coord-box, .footer, .test-banner, .error-box {
+      .hero, .tabs, .search-form, .actions-row, .coord-box, .footer, .test-banner, .error-box, .notice-modal-overlay, .img-modal-overlay {
         display: none !important;
       }
       .container { max-width: 100% !important; margin: 0 !important; padding: 0 !important; }
@@ -709,6 +855,7 @@
       }
       .sched-badge-col { background: #fff !important; border: 1px solid #000 !important; }
       .sched-room, .sched-loc, .sched-seat { color: #000 !important; }
+      .update-notice { border: 1.5px solid #000 !important; background: #fff !important; color: #000 !important; }
       .rules-note { border: 1px solid #000 !important; background: #fff !important; color: #000 !important; }
     }
   </style>
@@ -788,6 +935,16 @@
   </main>
 
 
+
+  <div class="notice-modal-overlay" id="noticeModal" role="dialog" aria-modal="true" aria-labelledby="noticeModalTitle">
+    <div class="notice-modal-box">
+      <div class="notice-modal-icon" aria-hidden="true">!</div>
+      <h3 id="noticeModalTitle">تنبيه مهم قبل الاختبارات</h3>
+      <p id="noticeModalText">سيتم تحديث حالات المتدربين النهائية يوم الخميس؛ يُرجى مراجعة جدولك عبر نفس الرابط بعد التحديث وقبل بدء الاختبارات.</p>
+      <button type="button" class="notice-modal-btn" id="noticeModalAck">فهمت، المتابعة</button>
+    </div>
+  </div>
+
   <div class="img-modal-overlay" id="imgModal" role="dialog" aria-modal="true" aria-labelledby="imgModalTitle">
     <div class="img-modal-box">
       <h3 id="imgModalTitle">صورة جاهزة للحفظ في الجوال</h3>
@@ -824,6 +981,19 @@
       { name: 'الثانية', startMin: 10 * 60, lateMin: 10 * 60 + 30, endMin: 11 * 60 + 15, activeUntil: 11 * 60 + 15 }
     ];
 
+    // رابط Google Apps Script لجلب تحديثات الحالات تلقائياً من Google Sheets (اتركه فارغاً للتشغيل المحلي فقط)
+    const STATUS_API_URL = "https://script.google.com/macros/s/AKfycbxw95bMOFgXUZPuX8zzbA0Kbdf-6aPINhwgre8JUZ-7lx1KN0LTBMYXCpBhKUYzODdzPg/exec";
+
+    // نص التنبيه المعروض قبل اعتماد الحالات النهائية يوم الخميس (يختفي تلقائياً عند تفعيل «إظهار الحرمان = نعم» في الشيت)
+    const THURSDAY_NOTICE_TITLE = "تنبيه مهم:";
+    const THURSDAY_NOTICE_BODY = " سيتم تحديث حالات المتدربين النهائية يوم الخميس؛ يُرجى مراجعة جدولك عبر نفس الرابط بعد التحديث وقبل بدء الاختبارات.";
+    // موعد انتهاء إظهار النافذة المنبثقة والتنبيه تلقائياً (الخميس 2026/12/24 الساعة 2:00 ظهراً بتوقيت المملكة)
+    const NOTICE_UNTIL_DATE = "2026/12/24";
+    const NOTICE_UNTIL_MIN = 14 * 60;
+
+    // خريطة مواعيد المقررات (لعرض موعد المقرر تلقائياً لمن رُفع عنه الحرمان ولم يُوزَّع على مقعد بعد)
+    const COURSE_SLOTS = {"برمج111":[6,0,0],"انجل103":[4,2,1],"متمر271":[28,2,0],"رياد232":[13,3,0],"فيزي101":[20,3,1],"داعم111":[8,4,0],"شبكا121":[17,5,1],"متمر242":[22,1,0],"متمر261":[25,4,0],"متمر281":[29,5,0],"اسلم101":[1,0,1],"متمر264":[27,4,1],"انجل204":[5,2,0],"شبكا231":[18,5,0],"اسلك201":[0,1,1],"داعم252":[10,4,1],"داعم151":[9,1,0],"شبكا111":[16,5,1],"حاسب121":[7,1,1],"متمر262":[26,5,1],"رياد212":[12,3,0],"رياد101":[11,3,0],"متمر251":[23,0,0],"متمر121":[21,4,1],"متمر252":[24,0,0],"عربي101":[19,1,0],"انجل102":[3,2,1],"انجل101":[2,2,0],"مكمر141":[30,5,0],"رياض121":[15,4,0],"رياض101":[14,4,1]};
+
     // إظهار محاكي المنسق للتجربة (اجعلها false إذا رغبت بإخفائه عن المتدربين)
     const SHOW_COORDINATOR_SIMULATOR = false;
 
@@ -836,8 +1006,14 @@
     const STATE = {
       mode: 'now',
       currentId: '',
-      simulatedNow: null
+      simulatedNow: null,
+      liveCache: {},
+      lookupSeq: 0
     };
+
+    function normCode(s) {
+      return String(s || '').replace(/[\s\-]+/g, '').trim();
+    }
 
     function normalizeDigits(str) {
       return String(str || '')
@@ -879,6 +1055,23 @@
       return { dateStr, timeStr, minutes: hh * 60 + mm };
     }
 
+    function isThursdayNoticeActive(now) {
+      const p = now || getRiyadhNowParts();
+      if (p.dateStr < NOTICE_UNTIL_DATE) return true;
+      if (p.dateStr > NOTICE_UNTIL_DATE) return false;
+      return p.minutes < NOTICE_UNTIL_MIN;
+    }
+
+    function maybeShowNoticeModal() {
+      const modal = document.getElementById('noticeModal');
+      if (!modal) return;
+      if (isThursdayNoticeActive()) {
+        modal.classList.add('open');
+      } else {
+        modal.classList.remove('open');
+      }
+    }
+
     function updateClock() {
       const p = getRiyadhNowParts();
       const clockText = document.getElementById('clockText');
@@ -913,17 +1106,108 @@
           period: EXAM_DATA.periods[pIdx],
           time: EXAM_DATA.times[pIdx],
           course,
+          code: normCode(course.split(' ')[0]),
           committee,
           location: COMMITTEE_LOCATIONS[committee] || '',
-          seat: item[4]
+          seat: item[4],
+          denied: false,
+          unassigned: false,
+          statusLabel: ''
         };
       });
       return {
         id: tid,
         name: raw[0],
         major: EXAM_DATA.majors[raw[1]],
-        exams
+        exams,
+        showThursdayNotice: isThursdayNoticeActive()
       };
+    }
+
+    function buildMergedTrainee(tid, live) {
+      let tr = unpackTrainee(tid);
+      const showStatus = !!(live && live.showStatus === true);
+      const liveCourses = (live && live.courses && typeof live.courses === 'object') ? live.courses : null;
+
+      if (!tr && live && live.ok && liveCourses) {
+        tr = {
+          id: tid,
+          name: '',
+          major: live.major || '',
+          exams: [],
+          showThursdayNotice: !showStatus && isThursdayNoticeActive()
+        };
+      }
+      if (!tr) return null;
+
+      tr.showThursdayNotice = !showStatus && isThursdayNoticeActive();
+
+      if (liveCourses) {
+        const existingCodes = new Set();
+        tr.exams.forEach(ex => {
+          existingCodes.add(ex.code);
+          const rec = liveCourses[ex.code];
+          if (showStatus && rec && rec.allowed === false) {
+            ex.denied = true;
+            ex.statusLabel = rec.cs || rec.st || 'غير مسموح بدخول الاختبار';
+          }
+        });
+
+        Object.keys(liveCourses).forEach(code => {
+          if (existingCodes.has(code)) return;
+          const slot = COURSE_SLOTS[code];
+          if (!slot) return;
+          const rec = liveCourses[code];
+          if (!rec) return;
+          if (!showStatus && rec.allowed !== true) return;
+          const [cIdx, dIdx, pIdx] = slot;
+          const isDenied = showStatus && rec.allowed === false;
+          tr.exams.push({
+            date: EXAM_DATA.dates[dIdx],
+            hijri: EXAM_DATA.hijris[dIdx],
+            day: EXAM_DATA.days[dIdx],
+            periodIdx: pIdx,
+            period: EXAM_DATA.periods[pIdx],
+            time: EXAM_DATA.times[pIdx],
+            course: EXAM_DATA.courses[cIdx],
+            code,
+            committee: isDenied ? '' : 'لجنة الاختبارات',
+            location: isDenied ? '' : 'يُحدّد القاعة والمقعد عند المراجعة',
+            seat: isDenied ? '' : '—',
+            denied: isDenied,
+            unassigned: !isDenied,
+            statusLabel: isDenied ? (rec.cs || rec.st || 'غير مسموح بدخول الاختبار') : (rec.cs || 'مقرر مسجل')
+          });
+        });
+
+        tr.exams.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : a.periodIdx - b.periodIdx));
+      }
+
+      if (tr.exams.length === 0) return null;
+      return tr;
+    }
+
+    async function fetchLiveStatus(tid) {
+      const base = String(STATUS_API_URL || '').trim();
+      if (!base) return null;
+      if (Object.prototype.hasOwnProperty.call(STATE.liveCache, tid)) {
+        return STATE.liveCache[tid];
+      }
+      const sep = base.indexOf('?') === -1 ? '?' : '&';
+      const url = base + sep + 'id=' + encodeURIComponent(tid) + '&_t=' + Date.now();
+      const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const timer = ctrl ? setTimeout(() => ctrl.abort(), 10000) : null;
+      try {
+        const res = await fetch(url, { method: 'GET', redirect: 'follow', signal: ctrl ? ctrl.signal : undefined });
+        if (!res.ok) return null;
+        const json = await res.json();
+        STATE.liveCache[tid] = json;
+        return json;
+      } catch (_) {
+        return null;
+      } finally {
+        if (timer) clearTimeout(timer);
+      }
     }
 
     function isExamEnded(exam, now) {
@@ -941,43 +1225,62 @@
       if (now.minutes >= win.startMin && now.minutes <= win.endMin) {
         return now.minutes > win.lateMin ? 'late' : 'live';
       }
-      // Same day before exam start
       return 'today-upcoming';
     }
 
     function renderStudentHeader(tr) {
       const wrap = el('div', 'student-header');
       const info = el('div');
-      info.appendChild(el('div', 'student-name', tr.name));
-      info.appendChild(el('div', 'student-meta', `الرقم التدريبي: ${tr.id}  |  ${tr.major}`));
+      if (tr.name) {
+        info.appendChild(el('div', 'student-name', tr.name));
+        info.appendChild(el('div', 'student-meta', `الرقم التدريبي: ${tr.id}${tr.major ? '  |  ' + tr.major : ''}`));
+      } else {
+        info.appendChild(el('div', 'student-name', `الرقم التدريبي: ${tr.id}`));
+        info.appendChild(el('div', 'student-meta', tr.major || 'متدرب بالكلية التقنية بالحناكية'));
+      }
       wrap.appendChild(info);
       const countText = tr.exams.length === 1 ? 'اختبار واحد' : (tr.exams.length === 2 ? 'اختباران' : `${tr.exams.length} اختبارات`);
       wrap.appendChild(el('div', 'count-chip', countText));
       return wrap;
     }
 
+    function renderUpdateNotice(tr) {
+      if (!tr || !tr.showThursdayNotice) return null;
+      const box = el('div', 'update-notice');
+      box.appendChild(el('strong', '', THURSDAY_NOTICE_TITLE));
+      box.appendChild(document.createTextNode(THURSDAY_NOTICE_BODY));
+      return box;
+    }
+
     function renderTicketCard(exam, headerLabel) {
-      const card = el('div', 'ticket-card');
+      const card = el('div', exam.denied ? 'ticket-card is-denied' : 'ticket-card');
 
       const top = el('div', 'ticket-top');
-      top.appendChild(el('span', '', headerLabel));
+      top.appendChild(el('span', '', exam.denied ? 'حالة المقرر في الاختبار' : headerLabel));
       top.appendChild(el('span', '', `${exam.day} ${exam.date}`));
       card.appendChild(top);
 
-      const main = el('div', 'ticket-main');
-      const commBox = el('div', 'big-box');
-      commBox.appendChild(el('div', 'big-label', 'موقع اللجنة'));
-      commBox.appendChild(el('div', 'big-value', exam.committee));
-      if (exam.location) {
-        commBox.appendChild(el('div', 'big-sub', exam.location));
-      }
-      main.appendChild(commBox);
+      if (exam.denied) {
+        const dm = el('div', 'denied-main');
+        dm.appendChild(el('div', 'denied-badge', exam.statusLabel || 'غير مسموح بدخول الاختبار'));
+        dm.appendChild(el('div', 'denied-sub', 'لا يُسمح بدخول قاعة الاختبار لهذا المقرر — يرجى مراجعة شؤون المتدربين.'));
+        card.appendChild(dm);
+      } else {
+        const main = el('div', 'ticket-main');
+        const commBox = el('div', 'big-box');
+        commBox.appendChild(el('div', 'big-label', exam.unassigned ? 'الإجراء المطلوب' : 'موقع اللجنة'));
+        commBox.appendChild(el('div', 'big-value', exam.committee));
+        if (exam.location) {
+          commBox.appendChild(el('div', 'big-sub', exam.location));
+        }
+        main.appendChild(commBox);
 
-      const seatBox = el('div', 'big-box');
-      seatBox.appendChild(el('div', 'big-label', 'رقم المقعد'));
-      seatBox.appendChild(el('div', 'big-value', String(exam.seat)));
-      main.appendChild(seatBox);
-      card.appendChild(main);
+        const seatBox = el('div', 'big-box');
+        seatBox.appendChild(el('div', 'big-label', 'رقم المقعد'));
+        seatBox.appendChild(el('div', 'big-value', String(exam.seat)));
+        main.appendChild(seatBox);
+        card.appendChild(main);
+      }
 
       const details = el('div', 'ticket-details');
       const addItem = (k, v, full) => {
@@ -1006,7 +1309,6 @@
       box.appendChild(ul);
       return box;
     }
-
 
     function roundRect(ctx, x, y, w, h, r) {
       ctx.beginPath();
@@ -1039,13 +1341,15 @@
       var pad = 42;
       var isTicket = (mode === 'now' && !!singleExam);
       var rows = isTicket ? [singleExam] : tr.exams;
+      var hasNotice = !!tr.showThursdayNotice;
 
-      // Calculate dynamic canvas height cleanly
       var headerH = 158;
       var studentH = 112;
+      var noticeH = hasNotice ? 84 : 0;
+      var noticeGap = hasNotice ? 22 : 0;
       var contentH = isTicket ? 390 : (rows.length * 148 + (rows.length - 1) * 18);
       var rulesH = 128;
-      var H = headerH + 28 + studentH + 26 + contentH + 30 + rulesH + 46;
+      var H = headerH + 28 + studentH + 24 + noticeH + noticeGap + contentH + 30 + rulesH + 46;
 
       var cv = document.createElement('canvas');
       cv.width = W;
@@ -1054,11 +1358,9 @@
       ctx.direction = 'rtl';
       ctx.textAlign = 'right';
 
-      // Background
       ctx.fillStyle = '#eef3f2';
       ctx.fillRect(0, 0, W, H);
 
-      // Header gradient
       var grad = ctx.createLinearGradient(0, 0, W, headerH);
       grad.addColorStop(0, '#063d39');
       grad.addColorStop(0.7, '#0a5c56');
@@ -1066,11 +1368,9 @@
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, W, headerH);
 
-      // Gold accent bar
       ctx.fillStyle = '#c59b38';
       ctx.fillRect(0, headerH - 8, W, 8);
 
-      // Header text
       ctx.textAlign = 'center';
       ctx.fillStyle = 'rgba(255,255,255,0.88)';
       ctx.font = 'bold 22px "Segoe UI", Tahoma, Arial, sans-serif';
@@ -1084,7 +1384,6 @@
       ctx.font = 'bold 20px "Segoe UI", Tahoma, Arial, sans-serif';
       ctx.fillText('الفصل التدريبي الأول 1448هـ', W / 2, 140);
 
-      // Student card
       var y = headerH + 28;
       roundRect(ctx, pad, y, W - pad * 2, studentH, 18);
       ctx.fillStyle = '#e6f4f1';
@@ -1101,10 +1400,9 @@
 
       ctx.fillStyle = '#516669';
       ctx.font = 'bold 21px "Segoe UI", Tahoma, Arial, sans-serif';
-      var sSub = tr.name ? ('الرقم التدريبي: ' + tr.id + '  |  ' + tr.major) : tr.major;
+      var sSub = tr.name ? ('الرقم التدريبي: ' + tr.id + (tr.major ? '  |  ' + tr.major : '')) : (tr.major || 'متدرب بالكلية التقنية بالحناكية');
       ctx.fillText(sSub, W - pad - 28, y + 86);
 
-      // Count chip
       var countText = tr.exams.length === 1 ? 'اختبار واحد' : (tr.exams.length === 2 ? 'اختباران' : (tr.exams.length + ' اختبارات'));
       roundRect(ctx, pad + 26, y + 32, 160, 48, 24);
       ctx.fillStyle = '#0a5c56';
@@ -1114,7 +1412,23 @@
       ctx.font = 'bold 21px "Segoe UI", Tahoma, Arial, sans-serif';
       ctx.fillText(countText, pad + 26 + 80, y + 63);
 
-      y += studentH + 26;
+      y += studentH + 24;
+
+      if (hasNotice) {
+        roundRect(ctx, pad, y, W - pad * 2, noticeH, 14);
+        ctx.fillStyle = '#fffbeb';
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#e7c976';
+        ctx.stroke();
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#5c4308';
+        ctx.font = 'bold 20px "Segoe UI", Tahoma, Arial, sans-serif';
+        ctx.fillText('تنبيه مهم: سيتم تحديث حالات المتدربين النهائية يوم الخميس؛', W / 2, y + 34);
+        ctx.fillText('يُرجى مراجعة جدولك عبر نفس الرابط بعد التحديث وقبل بدء الاختبارات.', W / 2, y + 66);
+        y += noticeH + noticeGap;
+      }
 
       if (isTicket) {
         var ex = singleExam;
@@ -1122,64 +1436,75 @@
         ctx.fillStyle = '#ffffff';
         ctx.fill();
         ctx.lineWidth = 4;
-        ctx.strokeStyle = '#0a5c56';
+        ctx.strokeStyle = ex.denied ? '#b42318' : '#0a5c56';
         ctx.stroke();
 
-        // Ticket top bar
         ctx.save();
         roundRect(ctx, pad, y, W - pad * 2, 64, 18);
         ctx.clip();
-        ctx.fillStyle = '#0a5c56';
+        ctx.fillStyle = ex.denied ? '#b42318' : '#0a5c56';
         ctx.fillRect(pad, y, W - pad * 2, 64);
         ctx.restore();
 
         ctx.fillStyle = '#ffffff';
         ctx.font = 'bold 25px "Segoe UI", Tahoma, Arial, sans-serif';
         ctx.textAlign = 'right';
-        ctx.fillText('الفترة ' + ex.period + ' (' + ex.time + ')', W - pad - 28, y + 42);
+        ctx.fillText(ex.denied ? 'حالة المقرر في الاختبار' : ('الفترة ' + ex.period + ' (' + ex.time + ')'), W - pad - 28, y + 42);
         ctx.textAlign = 'left';
         ctx.fillText(ex.day + ' ' + ex.date, pad + 28, y + 42);
 
-        // Big Committee & Seat boxes
-        var midX = W / 2;
-        ctx.strokeStyle = '#cddad7';
-        ctx.setLineDash([8, 8]);
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.moveTo(midX, y + 84);
-        ctx.lineTo(midX, y + 258);
-        ctx.stroke();
-        ctx.setLineDash([]);
-
-        // Right half: Committee
-        ctx.textAlign = 'center';
-        ctx.fillStyle = '#516669';
-        ctx.font = 'bold 22px "Segoe UI", Tahoma, Arial, sans-serif';
-        ctx.fillText('موقع اللجنة', W - pad - (W - pad * 2) / 4, y + 118);
-        ctx.fillStyle = '#063d39';
-        ctx.font = 'bold 58px "Segoe UI", Tahoma, Arial, sans-serif';
-        ctx.fillText(ex.committee, W - pad - (W - pad * 2) / 4, y + 188);
-        if (ex.location) {
-          roundRect(ctx, W - pad - (W - pad * 2) / 4 - 140, y + 206, 280, 42, 21);
-          ctx.fillStyle = '#fcf6e3';
+        if (ex.denied) {
+          ctx.fillStyle = '#fef3f2';
+          ctx.fillRect(pad + 4, y + 64, W - pad * 2 - 8, 210);
+          ctx.textAlign = 'center';
+          roundRect(ctx, W / 2 - 220, y + 104, 440, 58, 29);
+          ctx.fillStyle = '#b42318';
           ctx.fill();
+          ctx.fillStyle = '#ffffff';
+          ctx.font = 'bold 28px "Segoe UI", Tahoma, Arial, sans-serif';
+          ctx.fillText(ex.statusLabel || 'غير مسموح بدخول الاختبار', W / 2, y + 143);
+
+          ctx.fillStyle = '#7a271a';
+          ctx.font = 'bold 23px "Segoe UI", Tahoma, Arial, sans-serif';
+          ctx.fillText('لا يُسمح بدخول قاعة الاختبار — يرجى مراجعة شؤون المتدربين', W / 2, y + 216);
+        } else {
+          var midX = W / 2;
+          ctx.strokeStyle = '#cddad7';
+          ctx.setLineDash([8, 8]);
           ctx.lineWidth = 2;
-          ctx.strokeStyle = '#e2c16b';
+          ctx.beginPath();
+          ctx.moveTo(midX, y + 84);
+          ctx.lineTo(midX, y + 258);
           ctx.stroke();
-          ctx.fillStyle = '#6b4f0b';
+          ctx.setLineDash([]);
+
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#516669';
           ctx.font = 'bold 22px "Segoe UI", Tahoma, Arial, sans-serif';
-          ctx.fillText(ex.location, W - pad - (W - pad * 2) / 4, y + 235);
+          ctx.fillText(ex.unassigned ? 'الإجراء المطلوب' : 'موقع اللجنة', W - pad - (W - pad * 2) / 4, y + 118);
+          ctx.fillStyle = '#063d39';
+          ctx.font = 'bold 46px "Segoe UI", Tahoma, Arial, sans-serif';
+          ctx.fillText(ex.committee, W - pad - (W - pad * 2) / 4, y + 184);
+          if (ex.location) {
+            roundRect(ctx, W - pad - (W - pad * 2) / 4 - 165, y + 206, 330, 42, 21);
+            ctx.fillStyle = '#fcf6e3';
+            ctx.fill();
+            ctx.lineWidth = 2;
+            ctx.strokeStyle = '#e2c16b';
+            ctx.stroke();
+            ctx.fillStyle = '#6b4f0b';
+            ctx.font = 'bold 20px "Segoe UI", Tahoma, Arial, sans-serif';
+            ctx.fillText(ex.location, W - pad - (W - pad * 2) / 4, y + 234);
+          }
+
+          ctx.fillStyle = '#516669';
+          ctx.font = 'bold 22px "Segoe UI", Tahoma, Arial, sans-serif';
+          ctx.fillText('رقم المقعد', pad + (W - pad * 2) / 4, y + 118);
+          ctx.fillStyle = '#063d39';
+          ctx.font = 'bold 74px "Segoe UI", Tahoma, Arial, sans-serif';
+          ctx.fillText(String(ex.seat), pad + (W - pad * 2) / 4, y + 208);
         }
 
-        // Left half: Seat
-        ctx.fillStyle = '#516669';
-        ctx.font = 'bold 22px "Segoe UI", Tahoma, Arial, sans-serif';
-        ctx.fillText('رقم المقعد', pad + (W - pad * 2) / 4, y + 118);
-        ctx.fillStyle = '#063d39';
-        ctx.font = 'bold 74px "Segoe UI", Tahoma, Arial, sans-serif';
-        ctx.fillText(String(ex.seat), pad + (W - pad * 2) / 4, y + 208);
-
-        // Divider above course
         ctx.strokeStyle = '#cddad7';
         ctx.setLineDash([8, 8]);
         ctx.beginPath();
@@ -1206,38 +1531,52 @@
         for (var i = 0; i < rows.length; i++) {
           var rx = rows[i];
           roundRect(ctx, pad, y, W - pad * 2, 148, 16);
-          ctx.fillStyle = '#ffffff';
+          ctx.fillStyle = rx.denied ? '#fff8f8' : '#ffffff';
           ctx.fill();
           ctx.lineWidth = 2.5;
-          ctx.strokeStyle = '#cddad7';
+          ctx.strokeStyle = rx.denied ? '#f5c2c0' : '#cddad7';
           ctx.stroke();
 
-          // Left badge box: Committee + Location + Seat
-          roundRect(ctx, pad + 20, y + 18, 250, 112, 14);
-          ctx.fillStyle = '#e6f4f1';
+          roundRect(ctx, pad + 20, y + 18, 270, 112, 14);
+          ctx.fillStyle = rx.denied ? '#fef3f2' : (rx.unassigned ? '#fcf6e3' : '#e6f4f1');
           ctx.fill();
           ctx.lineWidth = 2;
-          ctx.strokeStyle = '#bedbd6';
+          ctx.strokeStyle = rx.denied ? '#f5c2c0' : (rx.unassigned ? '#e7c976' : '#bedbd6');
           ctx.stroke();
 
           ctx.textAlign = 'center';
-          ctx.fillStyle = '#063d39';
-          ctx.font = 'bold 28px "Segoe UI", Tahoma, Arial, sans-serif';
-          ctx.fillText(rx.committee, pad + 145, y + 54);
-          if (rx.location) {
+          if (rx.denied) {
+            ctx.fillStyle = '#b42318';
+            ctx.font = 'bold 22px "Segoe UI", Tahoma, Arial, sans-serif';
+            ctx.fillText(rx.statusLabel || 'غير مسموح', pad + 155, y + 64);
+            ctx.fillStyle = '#7a271a';
+            ctx.font = 'bold 17px "Segoe UI", Tahoma, Arial, sans-serif';
+            ctx.fillText('راجع شؤون المتدربين', pad + 155, y + 102);
+          } else if (rx.unassigned) {
             ctx.fillStyle = '#6b4f0b';
-            ctx.font = 'bold 18px "Segoe UI", Tahoma, Arial, sans-serif';
-            ctx.fillText(rx.location, pad + 145, y + 84);
+            ctx.font = 'bold 22px "Segoe UI", Tahoma, Arial, sans-serif';
+            ctx.fillText('راجع لجنة الاختبارات', pad + 155, y + 64);
+            ctx.fillStyle = '#5c4308';
+            ctx.font = 'bold 17px "Segoe UI", Tahoma, Arial, sans-serif';
+            ctx.fillText('لتحديد القاعة والمقعد', pad + 155, y + 102);
+          } else {
+            ctx.fillStyle = '#063d39';
+            ctx.font = 'bold 28px "Segoe UI", Tahoma, Arial, sans-serif';
+            ctx.fillText(rx.committee, pad + 155, y + 54);
+            if (rx.location) {
+              ctx.fillStyle = '#6b4f0b';
+              ctx.font = 'bold 18px "Segoe UI", Tahoma, Arial, sans-serif';
+              ctx.fillText(rx.location, pad + 155, y + 84);
+            }
+            ctx.fillStyle = '#132224';
+            ctx.font = 'bold 20px "Segoe UI", Tahoma, Arial, sans-serif';
+            ctx.fillText('مقعد رقم ' + rx.seat, pad + 155, y + 114);
           }
-          ctx.fillStyle = '#132224';
-          ctx.font = 'bold 20px "Segoe UI", Tahoma, Arial, sans-serif';
-          ctx.fillText('مقعد رقم ' + rx.seat, pad + 145, y + 114);
 
-          // Right details: Course + Day/Date + Period/Time
           ctx.textAlign = 'right';
           ctx.fillStyle = '#132224';
           ctx.font = 'bold 24px "Segoe UI", Tahoma, Arial, sans-serif';
-          var courseLines = wrapTextLines(ctx, rx.course, W - pad * 2 - 320);
+          var courseLines = wrapTextLines(ctx, rx.course, W - pad * 2 - 340);
           ctx.fillText(courseLines[0] || rx.course, W - pad - 28, y + 48);
 
           ctx.fillStyle = '#516669';
@@ -1252,7 +1591,6 @@
         y += 12;
       }
 
-      // Rules box
       roundRect(ctx, pad, y, W - pad * 2, rulesH, 14);
       ctx.fillStyle = '#f8faf9';
       ctx.fill();
@@ -1272,7 +1610,6 @@
       var dataUrl = cv.toDataURL('image/png');
       var fileName = (isTicket ? 'تذكرة_اللجنة_' : 'جدول_الاختبارات_') + tr.id + '.png';
 
-      // Show modal preview (works great on BOTH iPhone Safari & Android Chrome!)
       document.getElementById('imgModalTitle').textContent = isTicket ? 'تذكرة اللجنة جاهزة للحفظ كصورة' : 'جدولك الكامل جاهز للحفظ كصورة';
       document.getElementById('imgModalPreview').src = dataUrl;
       var dl = document.getElementById('imgModalDownload');
@@ -1305,8 +1642,9 @@
     function renderNowView(container, tr, now) {
       document.getElementById('printSubtitle').textContent = 'تذكرة موقع لجنة الاختبار — الفصل التدريبي الأول 1448هـ';
       container.appendChild(renderStudentHeader(tr));
+      const noticeNode = renderUpdateNotice(tr);
+      if (noticeNode) container.appendChild(noticeNode);
 
-      // Determine active period if within exam hours (00:00..11:15)
       const isExamDay = EXAM_DATA.dates.includes(now.dateStr);
       const firstExamDate = EXAM_DATA.dates[0];
       const activePeriodIdx = now.minutes <= PERIOD_WINDOWS[0].activeUntil ? 0
@@ -1323,7 +1661,10 @@
         let stripText = `اختبارك في الفترة ${activeExam.period} اليوم (${activeExam.time})`;
         let headerText = `لجنتك للفترة ${activeExam.period}`;
 
-        if (st === 'live') {
+        if (activeExam.denied) {
+          stripClass = 'status-late';
+          stripText = `تنبيه: حالة المقرر (${activeExam.statusLabel}) — يرجى مراجعة شؤون المتدربين.`;
+        } else if (st === 'live') {
           stripClass = 'status-live';
           stripText = `الاختبار جارٍ الآن — الفترة ${activeExam.period} (${activeExam.time})`;
           headerText = `لجنتك الآن — الفترة ${activeExam.period}`;
@@ -1339,14 +1680,23 @@
         if (laterTodayExam) {
           const sec = el('div', 'secondary-exam');
           sec.appendChild(el('div', 'secondary-title', `لديك اختبار آخر اليوم — الفترة ${laterTodayExam.period} (${laterTodayExam.time})`));
-          const locText = laterTodayExam.location ? ` (${laterTodayExam.location})` : '';
-          sec.appendChild(el('div', '', `${laterTodayExam.course} — ${laterTodayExam.committee}${locText} — مقعد رقم ${laterTodayExam.seat}`));
+          if (laterTodayExam.denied) {
+            sec.appendChild(el('div', '', `${laterTodayExam.course} — (${laterTodayExam.statusLabel} — راجع شؤون المتدربين)`));
+          } else if (laterTodayExam.unassigned) {
+            sec.appendChild(el('div', '', `${laterTodayExam.course} — راجع لجنة الاختبارات لتحديد القاعة والمقعد`));
+          } else {
+            const locText = laterTodayExam.location ? ` (${laterTodayExam.location})` : '';
+            sec.appendChild(el('div', '', `${laterTodayExam.course} — ${laterTodayExam.committee}${locText} — مقعد رقم ${laterTodayExam.seat}`));
+          }
           container.appendChild(sec);
         }
       } else if (nextUpcoming) {
         let stripClass = 'status-warn';
         let stripText = '';
-        if (now.dateStr < firstExamDate) {
+        if (nextUpcoming.denied) {
+          stripClass = 'status-late';
+          stripText = `تنبيه: حالة المقرر القادم (${nextUpcoming.statusLabel}) — يرجى مراجعة شؤون المتدربين.`;
+        } else if (now.dateStr < firstExamDate) {
           stripClass = 'status-upcoming';
           stripText = `تبدأ الاختبارات النهائية يوم الأحد ${firstExamDate} — أدناه أول اختبار لك:`;
         } else if (isExamDay && activePeriodIdx >= 0) {
@@ -1375,6 +1725,8 @@
     function renderScheduleView(container, tr, now) {
       document.getElementById('printSubtitle').textContent = 'جدول الاختبارات النهائية للمتدرب — الفصل التدريبي الأول 1448هـ';
       container.appendChild(renderStudentHeader(tr));
+      const noticeNode = renderUpdateNotice(tr);
+      if (noticeNode) container.appendChild(noticeNode);
 
       const nextExam = tr.exams.find(e => !isExamEnded(e, now));
       const list = el('div', 'sched-list');
@@ -1383,14 +1735,17 @@
         const st = findExamStatus(exam, now);
         const isNext = nextExam && exam === nextExam;
         let cardCls = 'sched-card';
-        if (st === 'done') cardCls += ' is-done';
+        if (exam.denied) cardCls += ' is-denied';
+        else if (exam.unassigned) cardCls += ' is-unassigned';
+        else if (st === 'done') cardCls += ' is-done';
         else if (isNext || st === 'live' || st === 'late') cardCls += ' is-next';
 
         const card = el('div', cardCls);
         const left = el('div');
 
         const courseRow = el('div', 'sched-course', exam.course);
-        if (st === 'live') courseRow.appendChild(el('span', 'tag tag-live', 'الآن'));
+        if (exam.denied) courseRow.appendChild(el('span', 'tag tag-denied', 'غير مسموح'));
+        else if (st === 'live') courseRow.appendChild(el('span', 'tag tag-live', 'الآن'));
         else if (st === 'late') courseRow.appendChild(el('span', 'tag tag-live', 'جارية'));
         else if (isNext) courseRow.appendChild(el('span', 'tag tag-next', 'القادم'));
         else if (st === 'done') courseRow.appendChild(el('span', 'tag tag-done', 'منتهي'));
@@ -1402,9 +1757,17 @@
         card.appendChild(left);
 
         const right = el('div', 'sched-badge-col');
-        right.appendChild(el('div', 'sched-room', exam.committee));
-        if (exam.location) right.appendChild(el('div', 'sched-loc', exam.location));
-        right.appendChild(el('div', 'sched-seat', `مقعد ${exam.seat}`));
+        if (exam.denied) {
+          right.appendChild(el('div', 'sched-room', exam.statusLabel || 'غير مسموح'));
+          right.appendChild(el('div', 'sched-seat', 'راجع شؤون المتدربين'));
+        } else if (exam.unassigned) {
+          right.appendChild(el('div', 'sched-room', 'راجع لجنة الاختبارات'));
+          right.appendChild(el('div', 'sched-seat', 'لتحديد القاعة والمقعد'));
+        } else {
+          right.appendChild(el('div', 'sched-room', exam.committee));
+          if (exam.location) right.appendChild(el('div', 'sched-loc', exam.location));
+          right.appendChild(el('div', 'sched-seat', `مقعد ${exam.seat}`));
+        }
         card.appendChild(right);
 
         list.appendChild(card);
@@ -1415,7 +1778,7 @@
       container.appendChild(renderRulesBox());
     }
 
-    function lookupAndRender(rawId) {
+    async function lookupAndRender(rawId) {
       const result = document.getElementById('result');
       result.innerHTML = '';
 
@@ -1429,7 +1792,19 @@
         return;
       }
 
-      const tr = unpackTrainee(tid);
+      const seq = ++STATE.lookupSeq;
+      let live = null;
+
+      if (String(STATUS_API_URL || '').trim()) {
+        if (!Object.prototype.hasOwnProperty.call(STATE.liveCache, tid)) {
+          result.appendChild(el('div', 'loading-box', 'جاري التحقق من آخر تحديث لجدولك...'));
+        }
+        live = await fetchLiveStatus(tid);
+        if (seq !== STATE.lookupSeq) return;
+        result.innerHTML = '';
+      }
+
+      const tr = buildMergedTrainee(tid, live);
       if (!tr) {
         result.appendChild(el('div', 'error-box', 'الرقم التدريبي غير موجود في جداول الاختبارات النهائية. تأكد من الرقم أو راجع شؤون المتدربين.'));
         return;
@@ -1525,6 +1900,15 @@
         STATE.simulatedNow = { dateStr: _sp[0].replace(/-/g, '/'), timeStr: _sp[1], minutes: parseInt(_hm[0], 10) * 60 + parseInt(_hm[1], 10) };
         updateClock();
       }
+
+      const noticeAck = document.getElementById('noticeModalAck');
+      if (noticeAck) {
+        noticeAck.addEventListener('click', () => {
+          document.getElementById('noticeModal').classList.remove('open');
+        });
+      }
+      maybeShowNoticeModal();
+
       const initialId = params.get('id');
       if (initialId) {
         document.getElementById('traineeId').value = normalizeDigits(initialId);
