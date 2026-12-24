@@ -334,13 +334,19 @@ function today() {
   $('copy').onclick = () => copy(summary());
 }
 function summary() {
-  const xs = D.slots.filter(x => x.d === day), got = xs.filter(x => T(x).n0 !== undefined), o = [`${D.title}، ${days().find(d => d[0] === day)[1]} ${day}`, `المتغيبون: ${got.reduce((a, x) => a + T(x).n0, 0)} من ${got.reduce((a, x) => a + x.n, 0)}`];
+  const xs = D.slots.filter(x => x.d === day), got = xs.filter(x => T(x).n0 !== undefined), seen = xs.filter(x => T(x).out), gone = x => T(x).gone || [], away = new Set(seen.flatMap(x => gone(x).map(m => m.o)));
+  const some = (l, of) => l.length === of.length ? 'كل اللجان' : l.map(x => x.c).join('، ');
+  const o = [`${D.title}، ${days().find(d => d[0] === day)[1]} ${day}`,
+    'المتدربون المتغيبون: ' + (got.length ? `${got.reduce((a, x) => a + T(x).n0, 0)} من ${got.reduce((a, x) => a + x.n, 0)}` : 'لم يُسجل بعد'),
+    'المراقبون الغائبون: ' + (!seen.length ? 'لم يُسجل بعد' : away.size || 'لا يوجد')];
   periods(day).forEach(p => {
-    const l = at(day, p), ab = l.filter(x => T(x).n0), no = l.filter(x => T(x).n0 === undefined), g = l.flatMap(x => (T(x).gone || []).map(m => `${m.o} (${x.c})${m.sub ? '، بديله ' + m.sub : '، بلا بديل'}`)), w = l.filter(x => T(x).out && !T(x).back);
+    const l = at(day, p), ab = l.filter(x => T(x).n0), no = l.filter(x => T(x).n0 === undefined), g = l.filter(x => gone(x).length), un = l.filter(x => !T(x).out), w = l.filter(x => T(x).out && !T(x).back);
     o.push('', 'الفترة ' + p, ...ab.map(x => `${x.c}، ${x.code}: ${T(x).n0} متغيب، مقاعدهم ${T(x).nums.join('، ')}`));
-    if (l.length && !no.length && !ab.length) o.push('حضر الجميع');
-    if (no.length) o.push('لم يصل غياب: ' + no.map(x => x.c).join('، '));
-    if (g.length) o.push('غياب المراقبين: ' + g.join('؛ '));
+    if (l.length && !no.length && !ab.length) o.push('حضر جميع المتدربين');
+    if (no.length) o.push('لم يصل غياب المتدربين: ' + some(no, l));
+    if (g.length) o.push('المراقبون الغائبون:', ...g.flatMap(x => gone(x).map(m => `${x.c}: ${m.o}، ${m.sub ? 'حضر بديله ' + m.sub : 'بلا بديل'}`)));
+    if (l.length && !un.length && !g.length) o.push('حضر جميع المراقبين');
+    if (un.length) o.push('لم يُسجل حضور المراقبين: ' + some(un, l));
     if (w.length) o.push('مظاريف لم ترجع: ' + w.map(x => x.c).join('، '));
   });
   return o.join('\n');
