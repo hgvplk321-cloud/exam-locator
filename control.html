@@ -241,6 +241,7 @@ async function call(q) {
   } catch { return { err: 'تعذر الاتصال. تحقق من الإنترنت ثم أعد المحاولة، فالإعادة لا تكرر التسجيل.' }; } finally { clearTimeout(t); }
 }
 const mem = { get() { try { return localStorage.getItem('panel-me') || this.v || ''; } catch { return this.v || ''; } }, set(v) { this.v = v; try { localStorage.setItem('panel-me', v); } catch {} } };
+const myName = () => D && D.me || mem.get(), early = x => !D.test && D.now.slice(0, 10) < x.d;
 const T = x => D.trk[x.id] || {}, slot = id => D.slots.find(x => x.id === id), hm = s => (s || '').slice(11), first = n => n.split(' ')[0];
 const qr = url => { const q = qrcode(0, 'M'); q.addData(url); q.make(); return q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); };
 const min = s => { const [d, t] = s.split(' '), [y, m, a] = d.split('/').map(Number), [h, i] = t.split(':').map(Number); return Date.UTC(y, m - 1, a, h, i) / 6e4; };
@@ -250,7 +251,7 @@ const busy = (box, on) => box.querySelectorAll('button,input,select').forEach(b 
 const rows = (x, l) => x.seg.flatMap(s => Array.from({ length: s.n }, (_, i) => (l || []).find(t => t.n === s.from + i) || { n: s.from + i, ref: s.ref, m: i + 1, id: '', name: 'المقعد ' + (s.from + i) }));
 const absent = (x, l) => l.map(t => `<li><b>${t.m}</b><span>${esc(t.name)}<small>${esc(t.id)}${x.seg.length > 1 ? '، كشف الشعبة ' + esc(t.ref) : ''}</small></span></li>`).join('');
 function absence(box, x, t, names, list, done) {
-  const all = rows(x, list), sel = new Set(t.nums || []); let who = names.includes(t.absBy) ? t.absBy : '', other = false;
+  const all = rows(x, list), sel = new Set(t.nums || []); let who = names.includes(t.absBy) ? t.absBy : names[0] === D.me ? D.me : '', other = false;
   const top = `<div class="sub"><h2>${esc(x.c)}، ${esc(x.code)}</h2>${esc(x.name)}<br>${esc(x.day)} ${esc(x.d)}، الفترة ${esc(x.p)}، ${esc(x.t1)} إلى ${esc(x.t2)}<br>المتدربون في الكشف: <b>${x.n}</b></div>`;
   const mark = () => {
     box.innerHTML = top + `<h3>اضغط اسم كل متغيب</h3><p class="mute">الأرقام والأسماء بترتيب كشف التوقيع. إن وجدت اختلافاً عن الكشف الورقي فأبلغ الكنترول.</p>
@@ -266,7 +267,7 @@ function absence(box, x, t, names, list, done) {
   const check = () => {
     const l = all.filter(r => sel.has(r.n));
     box.innerHTML = top + `<h3>راجع قبل الإرسال</h3>${l.length ? `<p>المتغيبون ${l.length}، والحاضرون ${x.n - l.length}:</p><ul class="abl">${absent(x, l)}</ul>` : `<div class="msg">حضر الجميع، وعددهم ${x.n}.</div>`}
-    <h3>اسمك</h3><div class="names">${names.map(n => `<button type="button" data-w="${esc(n)}">${esc(n)}</button>`).join('')}<button type="button" data-w="">اسم آخر</button><input id="nm" maxlength="60" placeholder="اكتب اسمك" aria-label="اسمك" hidden></div>
+    <h3>اسمك</h3><div class="names">${names.map(n => `<button type="button" data-w="${esc(n)}">${esc(n)}</button>`).join('')}<button type="button" data-w="" ${names[0] === D.me ? 'hidden' : ''}>اسم آخر</button><input id="nm" maxlength="60" placeholder="اكتب اسمك" aria-label="اسمك" hidden></div>
     <div id="ferr" role="alert"></div><p><button class="go wide" id="send" type="button">${l.length ? `إرسال: ${l.length} متغيب` : 'إرسال: حضر الجميع'}</button></p><button type="button" class="link" id="prev">رجوع إلى الكشف</button>`;
     const q = s => box.querySelector(s), bad = m => { q('#ferr').innerHTML = m ? `<div class="msg bad">${esc(m)}</div>` : ''; };
     const paint = () => { box.querySelectorAll('[data-w]').forEach(b => { const o = b.dataset.w ? !other && b.dataset.w === who : other; b.classList.toggle('on', o); b.setAttribute('aria-pressed', o); }); q('#nm').hidden = !other; };
@@ -313,7 +314,7 @@ function cells(x) {
   const t = T(x), run = D.now >= x.d + ' ' + x.t1, c = (k, cls, a, b) => `<button type="button" class="cell ${cls}" data-act="${k}" data-id="${esc(x.id)}">${a}${b ? `<small>${b}</small>` : ''}</button>`;
   const sub = t.gone && t.gone.length ? t.gone.map(g => g.sub ? 'بديل: ' + esc(first(g.sub)) : 'غاب ' + esc(first(g.o))).join('<br>') : 'المراقبون حضروا';
   const wrong = t.back && t.n0 !== undefined && t.papers !== x.n - t.n0;
-  return (t.out ? c('see', 'done', hm(t.out), sub) : c('out', 'next', 'سلّم المظروف')) +
+  return (t.out ? c('see', 'done', hm(t.out), sub) : early(x) ? c('see', 'idle', 'يُفتح يوم الاختبار') : c('out', 'next', 'سلّم المظروف')) +
     (t.n0 !== undefined ? c('see', 'done', t.n0 ? `<span class="num">${t.n0}</span>` : 'حضر الجميع', hm(t.absAt)) : late(x) ? c('see', 'late', 'لم يصل', 'اطلبه من المراقب') : c('see', 'idle', run ? 'بانتظار المراقب' : 'لم يبدأ')) +
     (t.back ? c('see', wrong ? 'late' : 'done', hm(t.back), wrong ? `${t.papers} ورقة، والمتوقع ${x.n - t.n0}` : t.papers + ' ورقة') : t.out ? c('back', 'next', 'استلم المظروف') : c('see', 'idle', 'في الكنترول')) +
     (given(x) ? c('see', 'done', hm(t.to[t.to.length - 1].at), t.to.map(o => esc(first(o.n))).join('، ')) : t.back ? c('give', 'next', 'سلّم المدرب', t.to ? `استلم ${t.to.length} من ${names(x).length}` : '') : c('see', 'idle', 'لاحقاً'));
@@ -362,9 +363,9 @@ const title = (x, t) => `<div class="sub"><h2 tabindex="-1" autofocus>${t}</h2>$
 function show(html) { dlg.innerHTML = html + '<div id="derr" role="alert"></div>'; if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0; dlg.querySelectorAll('[data-close]').forEach(b => b.onclick = () => dlg.close()); }
 const close = '<button type="button" data-close class="link">إغلاق</button>';
 async function act(q, ok) {
-  if (!mem.get()) { await ask(); if (!mem.get()) return; }
+  if (!myName()) { await ask(); if (!myName()) return; }
   busy(dlg, true);
-  const r = await call({ ...q, by: mem.get() });
+  const r = await call({ ...q, by: myName() });
   if (r.err) { busy(dlg, false); const e = dlg.querySelector('#derr'); if (dlg.open && e) { e.innerHTML = `<div class="msg bad">${esc(r.err)}</div>`; e.scrollIntoView(); } else say(r.err, true); return; }
   D = r; dlg.close(); draw(); say(''); toast(ok);
 }
@@ -417,8 +418,8 @@ const ACT = {
     if ($('here')) $('here').onclick = () => here(x);
   }
 };
-const code = x => `<div class="code">${x.url ? qr(x.url) : ''}<div>يمسحه المراقب من جواله.<br><button type="button" class="link" id="here" style="padding-inline:0">جواله لا يعمل؟ يسجل من هنا</button></div></div>`;
-async function here(x) { show('<p>جارٍ تحميل الكشف…</p>' + close); const l = await call({ a: 'list', id: x.id }); if (!dlg.open) return; if (l.err) return show(`<div class="msg bad">${esc(l.err)}</div>` + close); show('<div id="ab"></div>' + close); absence($('ab'), x, T(x), T(x).here || x.mon, l.list, r => { D = r; dlg.close(); draw(); toast(`سُجل غياب ${x.c}.`); }); }
+const code = x => `<div class="code">${x.url ? qr(x.url) : ''}<div>يمسحه المراقب من جواله.<br><button type="button" class="link" id="here" style="padding-inline:0" ${early(x) ? 'hidden' : ''}>جواله لا يعمل؟ يسجل من هنا</button></div></div>`;
+async function here(x) { show('<p>جارٍ تحميل الكشف…</p>' + close); const l = await call({ a: 'list', id: x.id }); if (!dlg.open) return; if (l.err) return show(`<div class="msg bad">${esc(l.err)}</div>` + close); show('<div id="ab"></div>' + close); absence($('ab'), x, T(x), D.me ? [D.me] : T(x).here || x.mon, l.list, r => { D = r; dlg.close(); draw(); toast(`سُجل غياب ${x.c}.`); }); }
 
 /* ---------- المظاريف ---------- */
 const seats = s => s.n === 1 ? 'المقعد ' + s.from : `المقاعد من ${s.from} إلى ${s.from + s.n - 1}`;
@@ -496,7 +497,7 @@ function rep() {
 
 /* ---------- التشغيل ---------- */
 const TABS = { day: ['اليوم', today], envs: ['المظاريف', envs], reg: ['سجل الغياب', reg], rep: ['التقرير', rep] };
-function me() { $('me').hidden = !D || !D.role; $('me').textContent = mem.get() ? mem.get() + ' (تغيير)' : 'اكتب اسمك'; $('me').onclick = ask; }
+function me() { $('me').hidden = !D || !D.role; const f = !!(D && D.me); $('me').textContent = f ? D.me : mem.get() ? mem.get() + ' (تغيير)' : 'اكتب اسمك'; $('me').onclick = f ? null : ask; $('me').style.cssText = f ? 'text-decoration:none;cursor:default' : ''; }
 function draw() {
   $('test').hidden = !D.test; $('title').textContent = D.role ? 'لوحة الكنترول' : D.title; $('sub').textContent = [D.org, D.term].filter(Boolean).join('، '); me();
   if (!D.role) { $('tabs').hidden = true; return monitor(); }
